@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "research-paper-rag"
+version = "0.1.0"
+description = "RAG assistant over research papers with cited answers and a measured evaluation."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "google-genai",
+    "chromadb",
+    "pymupdf",
+    "langchain-text-splitters",
+    "pydantic>=2",
+    "pydantic-settings",
+    "python-dotenv",
+    "tenacity",
+    "typer",
+    "rich",
+    "requests",
+    "tqdm",
+    "pandas",
+    "fastapi",
+    "uvicorn[standard]",
+    "streamlit",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "httpx",
+    "ruff",
+    "pre-commit",
+]
+
+[project.scripts]
+rag = "rag.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests", "scripts", "app"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "integration: tests that call external APIs (excluded in CI)",
+]
