@@ -14,8 +14,12 @@ REFERENCES_HEADING = re.compile(
     r"^[ \t]*(?:\d+\.?[ \t]*)?(?:references|bibliography)[ \t]*$",
     re.IGNORECASE | re.MULTILINE,
 )
-# Ignore "References" headings in the first 30% of a document (guards against false positives).
-MIN_REFERENCES_POSITION = 0.3
+
+# A references heading is only trusted if bibliography-like text follows it.
+MIN_REFERENCES_PAGE_INDEX = 2  # references never start on the first 2 pages
+_YEAR = re.compile(r"\b(?:19|20)\d{2}\b")
+MIN_YEARS_AFTER_HEADING = 5
+LOOKAHEAD_CHARS = 3000
 
 _HYPHEN_JOIN = re.compile(r"([a-z])-\n([a-z])")  # "knowl-\nedge" -> "knowledge"
 _HYPHEN_KEEP = re.compile(r"([A-Za-z])-\n([A-Z])")  # "Self-\nAttention" -> "Self-Attention"
@@ -47,16 +51,27 @@ def _extract_raw_text(page: pymupdf.Page) -> str:
     return "\n\n".join(texts)
 
 
+def _looks_like_bibliography(text: str) -> bool:
+    """True if `text` starts with several citation years (a bibliography, not prose)."""
+    return len(_YEAR.findall(text[:LOOKAHEAD_CHARS])) >= MIN_YEARS_AFTER_HEADING
+
+
 def strip_references_section(raw_pages: list[str]) -> list[str]:
     """Cut the document at the "References" heading.
 
-    The page containing the heading keeps the text before it; later pages are dropped.
-    Returns the pages unchanged if no heading is found.
+    The page containing the heading keeps the text before it; later pages (including any
+    appendix) are dropped. Returns the pages unchanged if no real bibliography is found.
     """
-    first_allowed = int(len(raw_pages) * MIN_REFERENCES_POSITION)
-    for index in range(first_allowed, len(raw_pages)):
+    for index in range(MIN_REFERENCES_PAGE_INDEX, len(raw_pages)):
         match = REFERENCES_HEADING.search(raw_pages[index])
-        if match:
+        if not match:
+            continue
+
+        following = raw_pages[index][match.end() :]
+        if index + 1 < len(raw_pages):
+            following += "\n" + raw_pages[index + 1]
+
+        if _looks_like_bibliography(following):
             kept = raw_pages[index][: match.start()].rstrip()
             return [*raw_pages[:index], kept]
     return raw_pages

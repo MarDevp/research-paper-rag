@@ -16,6 +16,8 @@ def make_pdf(path, pages_text: list[str]) -> None:
 
 # ---- clean_text -------------------------------------------------------------------------
 
+BIBLIOGRAPHY = "\n".join(f"[{i}] A. Author. Some title. {2014 + i}." for i in range(1, 8))
+
 
 def test_clean_text_rejoins_hyphenated_words():
     assert clean_text("knowl-\nedge graphs") == "knowledge graphs"
@@ -49,25 +51,43 @@ def test_strip_references_truncates_heading_page_and_drops_the_rest():
     pages = [
         "Intro text",
         "Body text",
-        "Conclusion.\n\nReferences\n\n[1] A. Author. Title.",
+        f"Conclusion.\n\nReferences\n\n{BIBLIOGRAPHY}",
         "[2] More references",
     ]
     assert strip_references_section(pages) == ["Intro text", "Body text", "Conclusion."]
 
 
 def test_strip_references_when_heading_starts_a_page():
-    pages = ["a", "b", "c", "References\n\n[1] x", "[2] y"]
+    pages = ["a", "b", "c", f"References\n\n{BIBLIOGRAPHY}", "[2] y"]
     assert strip_references_section(pages) == ["a", "b", "c", ""]
 
 
 @pytest.mark.parametrize("heading", ["References", "REFERENCES", "7 References", "8. Bibliography"])
 def test_strip_references_heading_variants(heading):
-    pages = ["x", "x", "x", f"Text\n\n{heading}\n\n[1] ref"]
+    pages = ["x", "x", "x", f"Text\n\n{heading}\n\n{BIBLIOGRAPHY}"]
     assert strip_references_section(pages)[-1] == "Text"
 
 
-def test_strip_references_ignores_headings_in_the_first_30_percent():
-    pages = ["References\n\nfoo"] + ["x"] * 9
+def test_strip_references_finds_heading_in_a_paper_with_a_long_appendix():
+    # Regression: 43-page paper, references on page 10, then a 33-page appendix.
+    pages = ["body"] * 9 + [f"References\n\n{BIBLIOGRAPHY}"] + ["appendix"] * 33
+    result = strip_references_section(pages)
+    assert len(result) == 10
+    assert result[-1] == ""
+
+
+def test_strip_references_heading_at_the_bottom_of_a_page():
+    pages = ["x", "x", "Conclusion.\n\nReferences", BIBLIOGRAPHY, "appendix"]
+    assert strip_references_section(pages) == ["x", "x", "Conclusion."]
+
+
+def test_strip_references_ignores_headings_on_the_first_pages():
+    pages = [f"References\n\n{BIBLIOGRAPHY}"] + ["x"] * 9
+    assert strip_references_section(pages) == pages
+
+
+def test_strip_references_ignores_a_heading_not_followed_by_a_bibliography():
+    pages = ["x", "x", "References\n\nNo citations here, just prose.", "y"]
     assert strip_references_section(pages) == pages
 
 
@@ -86,7 +106,7 @@ def test_load_pdf_extracts_pages_and_strips_references(tmp_path):
         [
             "Page one text about retrieval.",
             "Page two text.",
-            "Page three conclusion.\nReferences\n[1] Some reference.",
+            f"Page three conclusion.\nReferences\n{BIBLIOGRAPHY}",
         ],
     )
 
@@ -95,16 +115,16 @@ def test_load_pdf_extracts_pages_and_strips_references(tmp_path):
     assert [p.page for p in pages] == [1, 2, 3]
     assert all(p.doc_id == "1234.56789" and p.title == "My Paper" for p in pages)
     assert "retrieval" in pages[0].text
-    assert "Some reference" not in pages[2].text
+    assert "Some title" not in pages[2].text
 
 
 def test_load_pdf_keeps_references_when_disabled(tmp_path):
     pdf = tmp_path / "paper.pdf"
-    make_pdf(pdf, ["Intro.", "Body.", "Conclusion.\nReferences\n[1] Some reference."])
+    make_pdf(pdf, ["Intro.", "Body.", f"Conclusion.\nReferences\n{BIBLIOGRAPHY}"])
 
     pages = load_pdf(pdf, "1234.56789", "My Paper", strip_references=False)
 
-    assert "Some reference" in pages[2].text
+    assert "Some title" in pages[2].text
 
 
 def test_load_pdf_skips_empty_pages_but_keeps_page_numbers(tmp_path):
