@@ -1,10 +1,13 @@
-"""Gemini embeddings with batching, retries and a SQLite disk cache."""
+"""Gemini embeddings with batching, retries, throttling and a SQLite disk cache."""
 
 import hashlib
 import json
 import logging
+import re
 import sqlite3
 import time
+from collections import deque
+from collections.abc import Callable
 from contextlib import closing
 from pathlib import Path
 from typing import Any
@@ -12,13 +15,13 @@ from typing import Any
 from google import genai
 from google.genai import types
 from tenacity import (
+    RetryCallState,
     Retrying,
     before_sleep_log,
     retry_if_exception,
     stop_after_attempt,
     wait_exponential,
 )
-from tenacity.wait import wait_base
 
 logger = logging.getLogger(__name__)
 
@@ -26,6 +29,8 @@ DOC_TASK = "RETRIEVAL_DOCUMENT"
 QUERY_TASK = "RETRIEVAL_QUERY"
 MAX_BATCH_SIZE = 100
 DEFAULT_CACHE_PATH = Path("data/cache/embeddings.sqlite")
+WINDOW_SECONDS = 60.0
+MAX_SERVER_HINT = 120.0
 
 
 def make_client(api_key: str) -> genai.Client:
@@ -39,8 +44,31 @@ def _is_retryable(exc: BaseException) -> bool:
     return code == 429 or (isinstance(code, int) and code >= 500)
 
 
+def _server_hint(exc: BaseException) -> float:
+    """Seconds the API asked us to wait ("Please retry in 58.6s"), or 0."""
+    match = re.search(r"retry in ([\d.]+)s", str(exc))
+    if match is None:
+        return 0.0
+    return min(float(match.group(1)) + 1.0, MAX_SERVER_HINT)
+
+
+def _with_server_hint(
+    base: Callable[[RetryCallState], float],
+) -> Callable[[RetryCallState], float]:
+    """Wait for whichever is longer: our backoff or the server's hint."""
+
+    def wait(retry_state: RetryCallState) -> float:
+        delay = base(retry_state)
+        outcome = retry_state.outcome
+        exc = outcome.exception() if outcome is not None else None
+        hint = _server_hint(exc) if exc is not None else 0.0
+        return max(delay, hint)
+
+    return wait
+
+
 class GeminiEmbedder:
-    """Embed texts with Gemini: batched, retried and cached on disk."""
+    """Embed texts with Gemini: batched, throttled, retried and cached on disk."""
 
     def __init__(
         self,
@@ -50,11 +78,18 @@ class GeminiEmbedder:
         cache_path: Path = DEFAULT_CACHE_PATH,
         batch_size: int = MAX_BATCH_SIZE,
         sleep_between_batches: float = 0.5,
-        max_attempts: int = 5,
-        retry_wait: wait_base | None = None,
+        max_attempts: int = 6,
+        retry_wait: Callable[[RetryCallState], float] | None = None,
+        max_texts_per_minute: int | None = None,
+        clock: Callable[[], float] = time.monotonic,
+        sleeper: Callable[[float], None] = time.sleep,
     ) -> None:
         if not 1 <= batch_size <= MAX_BATCH_SIZE:
             raise ValueError(f"batch_size must be between 1 and {MAX_BATCH_SIZE}")
+        if max_texts_per_minute is not None:
+            if max_texts_per_minute < 1:
+                raise ValueError("max_texts_per_minute must be >= 1")
+            batch_size = min(batch_size, max_texts_per_minute)
         self._client = client
         self._model = model
         self._dim = dim
@@ -62,7 +97,13 @@ class GeminiEmbedder:
         self._batch_size = batch_size
         self._sleep = sleep_between_batches
         self._max_attempts = max_attempts
-        self._retry_wait = retry_wait or wait_exponential(multiplier=2, min=2, max=60)
+        self._retry_wait = _with_server_hint(
+            retry_wait or wait_exponential(multiplier=2, min=2, max=60)
+        )
+        self._max_per_minute = max_texts_per_minute
+        self._clock = clock
+        self._sleeper = sleeper
+        self._sent: deque[tuple[float, int]] = deque()  # (time, texts) per request
         self.api_calls = 0  # number of requests sent to the API (for logging)
         self._init_cache()
 
@@ -108,8 +149,26 @@ class GeminiEmbedder:
 
         return [vectors[key] for key in keys]
 
+    def _throttle(self, n_texts: int) -> None:
+        """Wait until sending ``n_texts`` keeps us under the per-minute limit."""
+        limit = self._max_per_minute
+        if limit is None:
+            return
+        while True:
+            now = self._clock()
+            while self._sent and now - self._sent[0][0] >= WINDOW_SECONDS:
+                self._sent.popleft()
+            used = sum(count for _, count in self._sent)
+            if used + n_texts <= limit:
+                break
+            wait = WINDOW_SECONDS - (now - self._sent[0][0]) + 0.5
+            logger.warning("Rate limit: waiting %.0fs to stay under %d texts/minute", wait, limit)
+            self._sleeper(wait)
+        self._sent.append((self._clock(), n_texts))
+
     def _request(self, texts: list[str], task_type: str) -> list[list[float]]:
-        """One API request with retry and exponential backoff."""
+        """One API request with throttling, retry and exponential backoff."""
+        self._throttle(len(texts))
         config = types.EmbedContentConfig(task_type=task_type, output_dimensionality=self._dim)
         for attempt in Retrying(
             stop=stop_after_attempt(self._max_attempts),
