@@ -42,3 +42,26 @@ Results were sorted by descending score and the number of rows always matched `-
 - Several results come from the same page (for example BERT p.4 appears at ranks 2, 4 and 5 in Q2).
   This is fine for these questions, but note it if diversity becomes a problem later.
 - No query needed more than one API call, and repeated questions are served from the embedding cache.
+
+
+## Baseline retrieval evaluation (Step 4.2)
+
+- Date: 2026-12-22
+- Collection: `papers`, chunk_size=1000, chunk_overlap=150, 634 chunks
+- Embeddings: gemini-embedding-001, 768 dimensions (RETRIEVAL_DOCUMENT for chunks, RETRIEVAL_QUERY for questions)
+- Dataset: `eval/dataset.jsonl`, 43 answerable questions (38 factual, 5 explanatory); the 8 unanswerable items are not used here
+- Retrieved per question: k=10 (MRR is computed over these 10 results)
+- A hit means the chunk has the right `doc_id` and one of the listed pages
+- Two runs gave the same misses (retrieval is deterministic; the second run used the query cache)
+
+| Hit@1 | Hit@3 | Hit@5 | MRR@10 |
+|---|---|---|---|
+| 0.698 | 0.860 | 0.930 | 0.786 |
+
+Hit@10 is also 0.930 (40/43): none of the 3 misses is recovered by retrieving more than 5 chunks.
+
+Misses within the top 10 (3): q011 (DPR: number of negative passages sampled, p.7), q021 (chain-of-thought: pear example, p.4), q036 (RAGAS: which LLM is used for the experiments, p.3).
+
+Notes: q011 was checked by hand. The ground truth (p.7) is correct: the sentence about sampling one positive and m̃-1 negative passages is in the reader-training part of DPR, while the question says "training process of Dense Passage Retrieval", so the retriever returned chunks from the retriever-training pages (3 to 6) instead. A genuine retrieval miss caused by ambiguous wording shared by two parts of the paper. q021 and q036 not diagnosed yet.
+
+Caveat: questions generated from a chunk share vocabulary with it, so these numbers are probably optimistic.

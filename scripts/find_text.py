@@ -7,6 +7,7 @@ Examples:
 
 import argparse
 import re
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -19,6 +20,9 @@ PAPERS_CSV = Path("data/papers.csv")
 
 def main() -> None:
     """Search all pages (same text the index sees) and print matches with page numbers."""
+    # Windows consoles may use a legacy encoding that cannot print math symbols.
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pattern", help="Text to look for (case-insensitive).")
     parser.add_argument("--regex", action="store_true", help="Treat the pattern as a regex.")

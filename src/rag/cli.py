@@ -1,6 +1,7 @@
-"""Command-line interface: ``rag ingest``, ``rag retrieve`` and ``rag ask``."""
+"""Command-line interface: ``rag ingest``, ``rag retrieve``, ``rag ask``, ``rag eval-retrieval``."""
 
 import logging
+from datetime import datetime
 from pathlib import Path
 from typing import Annotated
 
@@ -12,6 +13,8 @@ from rich.table import Table
 
 from rag.config import Settings, get_settings
 from rag.embeddings import GeminiEmbedder, make_client
+from rag.evaluation.dataset import load_dataset
+from rag.evaluation.retrieval_metrics import aggregate, evaluate_retrieval, save_report
 from rag.generator import Generator, is_refusal
 from rag.ingest import ingest
 from rag.pipeline import RAGPipeline
@@ -27,6 +30,8 @@ console = Console()
 
 RAW_DIR = Path("data/raw")
 PAPERS_CSV = Path("data/papers.csv")
+DATASET_PATH = Path("eval/dataset.jsonl")
+RESULTS_DIR = Path("eval/results")
 
 # Free tier: 100 embedding requests per minute. Stay a little under it.
 FREE_TIER_TEXTS_PER_MINUTE = 90
@@ -50,13 +55,14 @@ def _require_api_key(settings: Settings) -> str:
         raise typer.Exit(code=1) from exc
 
 
-def _open_store(settings: Settings) -> VectorStore:
+def _open_store(settings: Settings, collection: str | None = None) -> VectorStore:
     """Open the vector store, or exit with a hint if nothing was ingested yet."""
-    store = VectorStore(settings.chroma_dir, settings.collection_name)
+    name = collection or settings.collection_name
+    store = VectorStore(settings.chroma_dir, name)
     if store.count() == 0:
         console.print(
-            f"[red]Collection '{settings.collection_name}' is empty.[/red] "
-            "Run [bold]rag ingest[/bold] first."
+            f"[red]Collection '{name}' is empty.[/red] "
+            "Run [bold]rag ingest[/bold] first (or check the collection name)."
         )
         raise typer.Exit(code=1)
     return store
@@ -228,6 +234,72 @@ def ask_command(
         f"[dim]model={answer.model}  prompt={answer.prompt_version}  "
         f"latency={answer.latency_ms / 1000:.1f} s[/dim]"
     )
+
+
+@app.command("eval-retrieval")
+def eval_retrieval_command(
+    collection: Annotated[
+        str | None,
+        typer.Option(
+            "--collection", help="Chroma collection to evaluate (default: COLLECTION_NAME)."
+        ),
+    ] = None,
+    k: Annotated[
+        int,
+        typer.Option("--k", "-k", min=5, help="Chunks retrieved per question (at least 5)."),
+    ] = 10,
+) -> None:
+    """Measure retrieval quality (Hit@1/3/5 and MRR) on the answerable evaluation questions."""
+    settings = get_settings()
+    api_key = _require_api_key(settings)
+    name = collection or settings.collection_name
+    store = _open_store(settings, name)
+
+    try:
+        items = load_dataset(DATASET_PATH)
+    except (OSError, ValueError) as exc:
+        console.print(f"[red]{escape(str(exc))}[/red]")
+        raise typer.Exit(code=1) from exc
+
+    retriever = Retriever(_make_embedder(settings, make_client(api_key)), store, settings.top_k)
+    now = datetime.now()
+    try:
+        with console.status("Retrieving chunks for every answerable question..."):
+            results = evaluate_retrieval(items, retriever.retrieve, k)
+        metrics = aggregate(results)
+    except ValueError as exc:
+        console.print(f"[red]{exc}[/red]")
+        raise typer.Exit(code=1) from exc
+    except genai_errors.APIError as exc:
+        _print_api_error(exc)
+        raise typer.Exit(code=1) from exc
+
+    report = {
+        "run_at": now.isoformat(timespec="seconds"),
+        "collection": name,
+        "chunks_in_collection": store.count(),
+        "k": k,
+        "embedding_model": settings.embedding_model,
+        "embedding_dim": settings.embedding_dim,
+        "dataset": DATASET_PATH.as_posix(),
+        "metrics": metrics.model_dump(),
+        "questions": [r.model_dump(mode="json") for r in results],
+    }
+    path = save_report(RESULTS_DIR, name, now.strftime("%Y%m%d_%H%M%S"), report)
+
+    table = Table(title=f"Retrieval: collection '{name}', k={k}")
+    table.add_column("Metric")
+    table.add_column("Value", justify="right")
+    table.add_row("Questions", str(metrics.n_questions))
+    table.add_row("Hit@1", f"{metrics.hit_at_1:.3f}")
+    table.add_row("Hit@3", f"{metrics.hit_at_3:.3f}")
+    table.add_row("Hit@5", f"{metrics.hit_at_5:.3f}")
+    table.add_row(f"MRR@{k}", f"{metrics.mrr:.3f}")
+    console.print(table)
+
+    misses = [r.id for r in results if r.first_hit_rank is None]
+    console.print(f"Misses within top {k} ({len(misses)}): {', '.join(misses) or 'none'}")
+    console.print(f"[dim]Report saved to {path.as_posix()}[/dim]")
 
 
 if __name__ == "__main__":
