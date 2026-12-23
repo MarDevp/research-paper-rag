@@ -1,6 +1,7 @@
-"""Command-line interface: ``rag ingest``, ``rag retrieve``, ``rag ask``, ``rag eval-retrieval``."""
+"""Command-line interface: ingest, retrieve, ask, eval-retrieval and eval (``rag <command>``)."""
 
 import logging
+import re
 from datetime import datetime
 from pathlib import Path
 from typing import Annotated
@@ -14,10 +15,19 @@ from rich.table import Table
 from rag.config import Settings, experiment_collection_name, get_settings
 from rag.embeddings import GeminiEmbedder, make_client
 from rag.evaluation.dataset import load_dataset
+from rag.evaluation.judge import Judge
 from rag.evaluation.retrieval_metrics import aggregate, evaluate_retrieval, save_report
+from rag.evaluation.run_eval import (
+    METRIC_LABELS,
+    AnswerCache,
+    Throttle,
+    evaluate,
+    save_run,
+)
 from rag.generator import Generator, is_refusal
 from rag.ingest import ingest
 from rag.pipeline import RAGPipeline
+from rag.prompts import JUDGE_PROMPT_VERSION, PROMPT_VERSION
 from rag.retriever import Retriever
 from rag.vectorstore import VectorStore
 
@@ -38,6 +48,9 @@ FREE_TIER_TEXTS_PER_MINUTE = 90
 
 # Characters of chunk text shown by `rag retrieve`.
 PREVIEW_CHARS = 200
+
+# Default generation requests per minute for `rag eval`. Lower it if you keep getting 429.
+EVAL_REQUESTS_PER_MINUTE = 10
 
 
 @app.callback()
@@ -333,6 +346,97 @@ def eval_retrieval_command(
     misses = [r.id for r in results if r.first_hit_rank is None]
     console.print(f"Misses within top {k} ({len(misses)}): {', '.join(misses) or 'none'}")
     console.print(f"[dim]Report saved to {path.as_posix()}[/dim]")
+
+
+@app.command("eval")
+def eval_command(
+    collection: Annotated[
+        str | None,
+        typer.Option(
+            "--collection", help="Chroma collection to evaluate (default: COLLECTION_NAME)."
+        ),
+    ] = None,
+    limit: Annotated[
+        int | None,
+        typer.Option("--limit", "-n", min=1, help="Evaluate only the first N questions."),
+    ] = None,
+    rpm: Annotated[
+        int,
+        typer.Option("--rpm", min=1, help="Maximum generation and judge requests per minute."),
+    ] = EVAL_REQUESTS_PER_MINUTE,
+) -> None:
+    """Evaluate the whole system (retrieval and answers) and write a report."""
+    settings = get_settings()
+    api_key = _require_api_key(settings)
+    name = collection or settings.collection_name
+    store = _open_store(settings, name)
+
+    try:
+        items = load_dataset(DATASET_PATH)[:limit]
+    except (OSError, ValueError) as exc:
+        console.print(f"[red]{escape(str(exc))}[/red]")
+        raise typer.Exit(code=1) from exc
+
+    client = make_client(api_key)
+    throttle = Throttle(client, rpm)
+    retriever = Retriever(_make_embedder(settings, client), store, settings.top_k)
+    generator = Generator(settings.generation_model, throttle)
+    judge = Judge(settings.judge_model, throttle)
+
+    try:
+        with console.status("Evaluating...") as status:
+            results = evaluate(
+                items,
+                retriever.retrieve,
+                generator,
+                settings.generation_model,
+                judge,
+                AnswerCache(),
+                settings.top_k,
+                waited=lambda: throttle.slept,
+                progress=lambda message: status.update(f"Evaluating {escape(message)}"),
+            )
+    except genai_errors.APIError as exc:
+        console.print(
+            f"[red]Evaluation stopped: {escape(str(exc))}[/red]\n"
+            "Finished answers and verdicts are cached: run the same command again to resume."
+        )
+        raise typer.Exit(code=1) from exc
+
+    # Chunking comes from the collection name when it follows contract 3.6.
+    match = re.fullmatch(r"papers_cs(\d+)_ov(\d+)", name)
+    size, overlap = match.groups() if match else (settings.chunk_size, settings.chunk_overlap)
+    config = {
+        "collection": name,
+        "chunks_in_collection": store.count(),
+        "chunk_size": int(size),
+        "chunk_overlap": int(overlap),
+        "top_k": settings.top_k,
+        "retrieval_metrics_k": 10,
+        "generation_model": settings.generation_model,
+        "judge_model": settings.judge_model,
+        "embedding_model": settings.embedding_model,
+        "embedding_dim": settings.embedding_dim,
+        "prompt_version": PROMPT_VERSION,
+        "judge_prompt_version": JUDGE_PROMPT_VERSION,
+        "dataset": DATASET_PATH.as_posix(),
+        "limit": limit,
+    }
+    run_id = f"eval_{datetime.now():%Y%m%d_%H%M%S}" + (f"_limit{limit}" if limit else "")
+    json_path, md_path, metrics = save_run(RESULTS_DIR, run_id, config, results)
+
+    table = Table(title=f"Evaluation: {run_id}")
+    table.add_column("Metric")
+    table.add_column("Value", justify="right")
+    for key, label in METRIC_LABELS.items():
+        value = metrics[key]
+        if value is None:
+            table.add_row(label, "n/a")
+        else:
+            table.add_row(label, f"{value:.3f}" if isinstance(value, float) else str(value))
+    console.print(table)
+    console.print(f"API calls: {throttle.requests} generation and judge")
+    console.print(f"[dim]Reports: {json_path.as_posix()} and {md_path.as_posix()}[/dim]")
 
 
 if __name__ == "__main__":
