@@ -1,0 +1,3375 @@
+{
+  "run_at": "2026-12-22T18:07:50",
+  "collection": "papers_cs800_ov120",
+  "chunks_in_collection": 809,
+  "k": 10,
+  "embedding_model": "gemini-embedding-001",
+  "embedding_dim": 768,
+  "dataset": "eval/dataset.jsonl",
+  "metrics": {
+    "n_questions": 43,
+    "hit_at_1": 0.7906976744186046,
+    "hit_at_3": 0.8837209302325582,
+    "hit_at_5": 0.9302325581395349,
+    "mrr": 0.8560354374307863
+  },
+  "questions": [
+    {
+      "id": "q001",
+      "question": "What is the BLEU score achieved by the Transformer model on the WMT 2014 English-to-German translation task?",
+      "question_type": "factual",
+      "doc_id": "1706.03762",
+      "pages": [
+        1
+      ],
+      "first_hit_rank": 4,
+      "reciprocal_rank": 0.25,
+      "hit_at": {
+        "1": false,
+        "3": false,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "1706.03762",
+          "page": 8,
+          "score": 0.7786819934844971,
+          "hit": false
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 8,
+          "score": 0.7771457433700562,
+          "hit": false
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 8,
+          "score": 0.7759019732475281,
+          "hit": false
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 1,
+          "score": 0.7752523422241211,
+          "hit": true
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 1,
+          "score": 0.7299518585205078,
+          "hit": true
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 8,
+          "score": 0.7110487222671509,
+          "hit": false
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 8,
+          "score": 0.708372950553894,
+          "hit": false
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 9,
+          "score": 0.7070791125297546,
+          "hit": false
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 10,
+          "score": 0.7009097933769226,
+          "hit": false
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 3,
+          "score": 0.6920617818832397,
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "q002",
+      "question": "What distinguishes the Transformer architecture from previous transduction models regarding how it computes input and output representations?",
+      "question_type": "factual",
+      "doc_id": "1706.03762",
+      "pages": [
+        2
+      ],
+      "first_hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "1706.03762",
+          "page": 2,
+          "score": 0.7878808379173279,
+          "hit": true
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 1,
+          "score": 0.7373581528663635,
+          "hit": false
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 2,
+          "score": 0.7347570061683655,
+          "hit": true
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 5,
+          "score": 0.7335814237594604,
+          "hit": false
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 5,
+          "score": 0.7311466336250305,
+          "hit": false
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 2,
+          "score": 0.7310484051704407,
+          "hit": true
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 5,
+          "score": 0.729703426361084,
+          "hit": false
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 3,
+          "score": 0.7293736934661865,
+          "hit": false
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 5,
+          "score": 0.7269091010093689,
+          "hit": false
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 3,
+          "score": 0.7262928485870361,
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "q003",
+      "question": "In the Transformer model's encoder-decoder attention layers, where do the queries and the memory keys and values originate?",
+      "question_type": "factual",
+      "doc_id": "1706.03762",
+      "pages": [
+        5
+      ],
+      "first_hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "1706.03762",
+          "page": 5,
+          "score": 0.7766782641410828,
+          "hit": true
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 3,
+          "score": 0.7452210187911987,
+          "hit": false
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 5,
+          "score": 0.7430393695831299,
+          "hit": true
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 4,
+          "score": 0.7261303663253784,
+          "hit": false
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 3,
+          "score": 0.7252561450004578,
+          "hit": false
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 3,
+          "score": 0.7222410440444946,
+          "hit": false
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 5,
+          "score": 0.7201595306396484,
+          "hit": true
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 4,
+          "score": 0.7193171977996826,
+          "hit": false
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 4,
+          "score": 0.7117505669593811,
+          "hit": false
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 5,
+          "score": 0.7095596790313721,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "id": "q004",
+      "question": "In the Transformer model presented in Attention Is All You Need, what are the input and inner-layer dimensionalities used in the position-wise feed-forward networks?",
+      "question_type": "factual",
+      "doc_id": "1706.03762",
+      "pages": [
+        5
+      ],
+      "first_hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "1706.03762",
+          "page": 5,
+          "score": 0.7854456901550293,
+          "hit": true
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 3,
+          "score": 0.7644659280776978,
+          "hit": false
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 3,
+          "score": 0.7582244277000427,
+          "hit": false
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 5,
+          "score": 0.7408936023712158,
+          "hit": true
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 5,
+          "score": 0.7239801287651062,
+          "hit": true
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 7,
+          "score": 0.7129703760147095,
+          "hit": false
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 6,
+          "score": 0.7061510682106018,
+          "hit": false
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 9,
+          "score": 0.7005836367607117,
+          "hit": false
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 3,
+          "score": 0.6992666721343994,
+          "hit": false
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 6,
+          "score": 0.6989390850067139,
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "q005",
+      "question": "How does the pre-training approach of BERT differ from the unidirectional language models used by Radford et al. (2018)?",
+      "question_type": "factual",
+      "doc_id": "1810.04805",
+      "pages": [
+        2
+      ],
+      "first_hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "1810.04805",
+          "page": 2,
+          "score": 0.7816360592842102,
+          "hit": true
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 1,
+          "score": 0.7780731320381165,
+          "hit": false
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 1,
+          "score": 0.7732841968536377,
+          "hit": false
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 1,
+          "score": 0.7699687480926514,
+          "hit": false
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 1,
+          "score": 0.7528500556945801,
+          "hit": false
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 2,
+          "score": 0.7520498633384705,
+          "hit": true
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 1,
+          "score": 0.7389735579490662,
+          "hit": false
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 4,
+          "score": 0.7384719252586365,
+          "hit": false
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 3,
+          "score": 0.7327558994293213,
+          "hit": false
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 5,
+          "score": 0.7319774031639099,
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "q006",
+      "question": "What kind of objectives were used to pre-train word embedding vectors prior to BERT as discussed in unsupervised feature-based approaches?",
+      "question_type": "factual",
+      "doc_id": "1810.04805",
+      "pages": [
+        2
+      ],
+      "first_hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "1810.04805",
+          "page": 2,
+          "score": 0.8046978116035461,
+          "hit": true
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 2,
+          "score": 0.7574092149734497,
+          "hit": true
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 2,
+          "score": 0.7348101735115051,
+          "hit": true
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 9,
+          "score": 0.7347054481506348,
+          "hit": false
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 1,
+          "score": 0.7331241369247437,
+          "hit": false
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 2,
+          "score": 0.7274045944213867,
+          "hit": true
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 9,
+          "score": 0.7239933609962463,
+          "hit": false
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 2,
+          "score": 0.7216037511825562,
+          "hit": true
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 1,
+          "score": 0.7144258618354797,
+          "hit": false
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 2,
+          "score": 0.7134119868278503,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "id": "q007",
+      "question": "What are the two main steps in the BERT framework described in the paper?",
+      "question_type": "factual",
+      "doc_id": "1810.04805",
+      "pages": [
+        3
+      ],
+      "first_hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "1810.04805",
+          "page": 3,
+          "score": 0.7686007618904114,
+          "hit": true
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 5,
+          "score": 0.7594402432441711,
+          "hit": false
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 4,
+          "score": 0.759391725063324,
+          "hit": false
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 1,
+          "score": 0.7546036243438721,
+          "hit": false
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 5,
+          "score": 0.7476305961608887,
+          "hit": false
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 1,
+          "score": 0.7472701072692871,
+          "hit": false
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 2,
+          "score": 0.746275782585144,
+          "hit": false
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 2,
+          "score": 0.7379783391952515,
+          "hit": false
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 3,
+          "score": 0.7371788024902344,
+          "hit": true
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 4,
+          "score": 0.7371271252632141,
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "q008",
+      "question": "In the feature-based approach evaluation for BERT, which specific layers from the pre-trained Transformer are concatenated to achieve performance that is only 0.3 F1 behind fine-tuning the entire model?",
+      "question_type": "factual",
+      "doc_id": "1810.04805",
+      "pages": [
+        9
+      ],
+      "first_hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "1810.04805",
+          "page": 9,
+          "score": 0.781180202960968,
+          "hit": true
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 9,
+          "score": 0.7660978436470032,
+          "hit": true
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 9,
+          "score": 0.7605139017105103,
+          "hit": true
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 9,
+          "score": 0.7326749563217163,
+          "hit": true
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 9,
+          "score": 0.7288849353790283,
+          "hit": true
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 5,
+          "score": 0.7239922285079956,
+          "hit": false
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 5,
+          "score": 0.7093879580497742,
+          "hit": false
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 5,
+          "score": 0.7089471817016602,
+          "hit": false
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 1,
+          "score": 0.7071154713630676,
+          "hit": false
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 9,
+          "score": 0.7063148617744446,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "id": "q009",
+      "question": "What is the training objective used to optimize the embedding in the Dense Passage Retriever (DPR) model",
+      "question_type": "factual",
+      "doc_id": "2004.04906",
+      "pages": [
+        2
+      ],
+      "first_hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "2004.04906",
+          "page": 2,
+          "score": 0.8089802265167236,
+          "hit": true
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 3,
+          "score": 0.7853673696517944,
+          "hit": false
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 7,
+          "score": 0.7808375358581543,
+          "hit": false
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 5,
+          "score": 0.7703343629837036,
+          "hit": false
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 2,
+          "score": 0.7689258456230164,
+          "hit": true
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 3,
+          "score": 0.7622619867324829,
+          "hit": false
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 3,
+          "score": 0.7610799074172974,
+          "hit": false
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 3,
+          "score": 0.7566432356834412,
+          "hit": false
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 6,
+          "score": 0.7516495585441589,
+          "hit": false
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 8,
+          "score": 0.7504537105560303,
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "q010",
+      "question": "What is the key difference and advantage of using in-batch negative training compared to other settings in Dense Passage Retrieval?",
+      "question_type": "factual",
+      "doc_id": "2004.04906",
+      "pages": [
+        6
+      ],
+      "first_hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "2004.04906",
+          "page": 6,
+          "score": 0.8155117034912109,
+          "hit": true
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 5,
+          "score": 0.7956537008285522,
+          "hit": false
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 6,
+          "score": 0.7873265147209167,
+          "hit": true
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 3,
+          "score": 0.7842689752578735,
+          "hit": false
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 3,
+          "score": 0.776513934135437,
+          "hit": false
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 6,
+          "score": 0.7661701440811157,
+          "hit": true
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 4,
+          "score": 0.7613275647163391,
+          "hit": false
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 6,
+          "score": 0.7565364837646484,
+          "hit": true
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 3,
+          "score": 0.7514939308166504,
+          "hit": false
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 7,
+          "score": 0.7473676204681396,
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "q011",
+      "question": "In the training process of Dense Passage Retrieval, how many negative passages are sampled along with one positive passage from the top 100 passages returned by the retrieval system?",
+      "question_type": "factual",
+      "doc_id": "2004.04906",
+      "pages": [
+        7
+      ],
+      "first_hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "2004.04906",
+          "page": 7,
+          "score": 0.7728955745697021,
+          "hit": true
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 5,
+          "score": 0.7642216682434082,
+          "hit": false
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 3,
+          "score": 0.7587521076202393,
+          "hit": false
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 3,
+          "score": 0.7580983638763428,
+          "hit": false
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 6,
+          "score": 0.7558314800262451,
+          "hit": false
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 6,
+          "score": 0.7453631162643433,
+          "hit": false
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 5,
+          "score": 0.7413174510002136,
+          "hit": false
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 6,
+          "score": 0.7388631701469421,
+          "hit": false
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 4,
+          "score": 0.7379171848297119,
+          "hit": false
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 3,
+          "score": 0.7355667352676392,
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "q012",
+      "question": "How does Dense Passage Retrieval (DPR) achieve better performance on NQ and TriviaQA compared to ORQA and REALM without using their expensive end-to-end training regimes or additional pretraining tasks?",
+      "question_type": "factual",
+      "doc_id": "2004.04906",
+      "pages": [
+        8
+      ],
+      "first_hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "2004.04906",
+          "page": 8,
+          "score": 0.8356810808181763,
+          "hit": true
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 2,
+          "score": 0.8086779117584229,
+          "hit": false
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 8,
+          "score": 0.7859666347503662,
+          "hit": true
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 2,
+          "score": 0.7855372428894043,
+          "hit": false
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 8,
+          "score": 0.7816590666770935,
+          "hit": true
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 8,
+          "score": 0.7714320421218872,
+          "hit": true
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 8,
+          "score": 0.7689541578292847,
+          "hit": true
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 7,
+          "score": 0.7683836817741394,
+          "hit": false
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 3,
+          "score": 0.7664674520492554,
+          "hit": false
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 9,
+          "score": 0.7635894417762756,
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "q013",
+      "question": "What two components make up the parametric and non-parametric memories in the introduced Retrieval-Augmented Generation (RAG) models?",
+      "question_type": "factual",
+      "doc_id": "2005.11401",
+      "pages": [
+        1
+      ],
+      "first_hit_rank": 2,
+      "reciprocal_rank": 0.5,
+      "hit_at": {
+        "1": false,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "2005.11401",
+          "page": 2,
+          "score": 0.8015003204345703,
+          "hit": false
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 1,
+          "score": 0.7809026837348938,
+          "hit": true
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 9,
+          "score": 0.7767654657363892,
+          "hit": false
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 9,
+          "score": 0.7675477266311646,
+          "hit": false
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 3,
+          "score": 0.7643300294876099,
+          "hit": false
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 1,
+          "score": 0.7624828219413757,
+          "hit": true
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 7,
+          "score": 0.7571432590484619,
+          "hit": false
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 2,
+          "score": 0.7561272978782654,
+          "hit": false
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 2,
+          "score": 0.7536064982414246,
+          "hit": false
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 1,
+          "score": 0.7498589158058167,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "id": "q014",
+      "question": "What are the limitations of pre-trained neural language models that rely solely on parameterized implicit knowledge bases?",
+      "question_type": "factual",
+      "doc_id": "2005.11401",
+      "pages": [
+        1
+      ],
+      "first_hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "2005.11401",
+          "page": 1,
+          "score": 0.817055881023407,
+          "hit": true
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 1,
+          "score": 0.7630615830421448,
+          "hit": true
+        },
+        {
+          "doc_id": "2309.15217",
+          "page": 1,
+          "score": 0.7588456273078918,
+          "hit": false
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 2,
+          "score": 0.744062066078186,
+          "hit": false
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 2,
+          "score": 0.7375506162643433,
+          "hit": false
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 1,
+          "score": 0.7369124889373779,
+          "hit": false
+        },
+        {
+          "doc_id": "2309.15217",
+          "page": 1,
+          "score": 0.7366012334823608,
+          "hit": false
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 2,
+          "score": 0.7360202670097351,
+          "hit": false
+        },
+        {
+          "doc_id": "2210.03629",
+          "page": 2,
+          "score": 0.7342150807380676,
+          "hit": false
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 2,
+          "score": 0.7341058254241943,
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "q015",
+      "question": "In the Retrieval-Augmented Generation (RAG) models, what specific architectures serve as the parametric memory and the non-parametric memory?",
+      "question_type": "factual",
+      "doc_id": "2005.11401",
+      "pages": [
+        2
+      ],
+      "first_hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "2005.11401",
+          "page": 2,
+          "score": 0.7904462814331055,
+          "hit": true
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 1,
+          "score": 0.7746768593788147,
+          "hit": false
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 3,
+          "score": 0.7615081071853638,
+          "hit": false
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 9,
+          "score": 0.7608718872070312,
+          "hit": false
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 1,
+          "score": 0.7584343552589417,
+          "hit": false
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 9,
+          "score": 0.756151020526886,
+          "hit": false
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 2,
+          "score": 0.7528964281082153,
+          "hit": true
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 7,
+          "score": 0.7517830729484558,
+          "hit": false
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 3,
+          "score": 0.7442337274551392,
+          "hit": false
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 2,
+          "score": 0.7440299391746521,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "id": "q016",
+      "question": "What specific pre-trained sequence-to-sequence transformer model with 400M parameters is used as the generator in the RAG framework?",
+      "question_type": "factual",
+      "doc_id": "2005.11401",
+      "pages": [
+        3
+      ],
+      "first_hit_rank": 6,
+      "reciprocal_rank": 0.16666666666666666,
+      "hit_at": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "retrieved": [
+        {
+          "doc_id": "2005.11401",
+          "page": 2,
+          "score": 0.7456451654434204,
+          "hit": false
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 2,
+          "score": 0.7312972545623779,
+          "hit": false
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 1,
+          "score": 0.7305886745452881,
+          "hit": false
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 2,
+          "score": 0.7302502393722534,
+          "hit": false
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 1,
+          "score": 0.7252112030982971,
+          "hit": false
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 3,
+          "score": 0.7213473320007324,
+          "hit": true
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 3,
+          "score": 0.7184366583824158,
+          "hit": true
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 4,
+          "score": 0.716488242149353,
+          "hit": false
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 4,
+          "score": 0.7164455652236938,
+          "hit": false
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 3,
+          "score": 0.713560938835144,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "id": "q017",
+      "question": "Which language model architectures were evaluated to demonstrate that LoRA performs on-par or better than standard finetuning while maintaining fewer trainable parameters?",
+      "question_type": "factual",
+      "doc_id": "2106.09685",
+      "pages": [
+        1
+      ],
+      "first_hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "2106.09685",
+          "page": 1,
+          "score": 0.7811853289604187,
+          "hit": true
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 5,
+          "score": 0.7604751586914062,
+          "hit": false
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 8,
+          "score": 0.7596784830093384,
+          "hit": false
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 7,
+          "score": 0.7547965049743652,
+          "hit": false
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 8,
+          "score": 0.754238486289978,
+          "hit": false
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 6,
+          "score": 0.7541714310646057,
+          "hit": false
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 1,
+          "score": 0.7468592524528503,
+          "hit": true
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 7,
+          "score": 0.7448416948318481,
+          "hit": false
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 7,
+          "score": 0.74249267578125,
+          "hit": false
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 8,
+          "score": 0.7374292612075806,
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "q018",
+      "question": "In the LoRA low-rank adaptation method, how are the matrices A and B initialized at the beginning of training?",
+      "question_type": "factual",
+      "doc_id": "2106.09685",
+      "pages": [
+        4
+      ],
+      "first_hit_rank": 2,
+      "reciprocal_rank": 0.5,
+      "hit_at": {
+        "1": false,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "2106.09685",
+          "page": 6,
+          "score": 0.7362401485443115,
+          "hit": false
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 4,
+          "score": 0.7355813980102539,
+          "hit": true
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 4,
+          "score": 0.734125018119812,
+          "hit": true
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 1,
+          "score": 0.7323313355445862,
+          "hit": false
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 13,
+          "score": 0.7322048544883728,
+          "hit": false
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 2,
+          "score": 0.7284145355224609,
+          "hit": false
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 2,
+          "score": 0.7265884280204773,
+          "hit": false
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 11,
+          "score": 0.719367265701294,
+          "hit": false
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 2,
+          "score": 0.7150529026985168,
+          "hit": false
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 5,
+          "score": 0.7118224501609802,
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "q019",
+      "question": "What is the primary challenge associated with standard fine-tuning of GPT-3 175B according to the LoRA paper?",
+      "question_type": "factual",
+      "doc_id": "2106.09685",
+      "pages": [
+        9
+      ],
+      "first_hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "2106.09685",
+          "page": 9,
+          "score": 0.8017936944961548,
+          "hit": true
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 5,
+          "score": 0.7750754356384277,
+          "hit": false
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 1,
+          "score": 0.7748215794563293,
+          "hit": false
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 8,
+          "score": 0.7741561532020569,
+          "hit": false
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 1,
+          "score": 0.7687868475914001,
+          "hit": false
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 5,
+          "score": 0.7622278928756714,
+          "hit": false
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 2,
+          "score": 0.746056854724884,
+          "hit": false
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 5,
+          "score": 0.7443376779556274,
+          "hit": false
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 3,
+          "score": 0.7441621422767639,
+          "hit": false
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 8,
+          "score": 0.7437694072723389,
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "q020",
+      "question": "When applying LoRA to GPT-3 175B with a parameter budget of 18M, what specific rank (r) values are used if adapting one type of attention weight versus two types across all 96 layers?",
+      "question_type": "factual",
+      "doc_id": "2106.09685",
+      "pages": [
+        10
+      ],
+      "first_hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "2106.09685",
+          "page": 10,
+          "score": 0.7855679392814636,
+          "hit": true
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 6,
+          "score": 0.7690899968147278,
+          "hit": false
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 1,
+          "score": 0.7671334743499756,
+          "hit": false
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 10,
+          "score": 0.7661004662513733,
+          "hit": true
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 1,
+          "score": 0.764472484588623,
+          "hit": false
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 10,
+          "score": 0.760886549949646,
+          "hit": true
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 2,
+          "score": 0.757515549659729,
+          "hit": false
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 8,
+          "score": 0.7554835081100464,
+          "hit": false
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 5,
+          "score": 0.7529317140579224,
+          "hit": false
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 9,
+          "score": 0.747721791267395,
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "q021",
+      "question": "In the chain-of-thought prompting examples from the paper by Wei et al., what is the reasoning used to determine whether a pear would sink in water?",
+      "question_type": "factual",
+      "doc_id": "2201.11903",
+      "pages": [
+        4
+      ],
+      "first_hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "2201.11903",
+          "page": 4,
+          "score": 0.7575860619544983,
+          "hit": true
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 2,
+          "score": 0.7397189140319824,
+          "hit": false
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 5,
+          "score": 0.7312322854995728,
+          "hit": false
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 7,
+          "score": 0.7238068580627441,
+          "hit": false
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 3,
+          "score": 0.7204552888870239,
+          "hit": false
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 1,
+          "score": 0.7200512886047363,
+          "hit": false
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 3,
+          "score": 0.715195894241333,
+          "hit": false
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 2,
+          "score": 0.715031623840332,
+          "hit": false
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 9,
+          "score": 0.7146677374839783,
+          "hit": false
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 1,
+          "score": 0.7132892608642578,
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "q022",
+      "question": "At what model scale does the ability to perform abstract manipulations on unseen symbols for the toy tasks evaluated in Chain-of-Thought Prompting Elicits Reasoning in Large Language Models emerge?",
+      "question_type": "factual",
+      "doc_id": "2201.11903",
+      "pages": [
+        8
+      ],
+      "first_hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "2201.11903",
+          "page": 8,
+          "score": 0.8251893520355225,
+          "hit": true
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 9,
+          "score": 0.7725116610527039,
+          "hit": false
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 8,
+          "score": 0.7664546370506287,
+          "hit": true
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 9,
+          "score": 0.7609184384346008,
+          "hit": false
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 1,
+          "score": 0.7608650922775269,
+          "hit": false
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 8,
+          "score": 0.756726861000061,
+          "hit": true
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 8,
+          "score": 0.7559769153594971,
+          "hit": true
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 2,
+          "score": 0.7539024949073792,
+          "hit": false
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 9,
+          "score": 0.7490840554237366,
+          "hit": false
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 8,
+          "score": 0.7442088723182678,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "id": "q023",
+      "question": "How does chain-of-thought prompting affect out-of-distribution (OOD) evaluations and length generalization for language models of sufficient scale?",
+      "question_type": "factual",
+      "doc_id": "2201.11903",
+      "pages": [
+        8
+      ],
+      "first_hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "2201.11903",
+          "page": 8,
+          "score": 0.8097156286239624,
+          "hit": true
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 8,
+          "score": 0.8023045063018799,
+          "hit": true
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 9,
+          "score": 0.7994802594184875,
+          "hit": false
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 9,
+          "score": 0.794546365737915,
+          "hit": false
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 8,
+          "score": 0.7910345792770386,
+          "hit": true
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 9,
+          "score": 0.7813979983329773,
+          "hit": false
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 8,
+          "score": 0.7767199873924255,
+          "hit": true
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 6,
+          "score": 0.7748067378997803,
+          "hit": false
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 1,
+          "score": 0.7702580690383911,
+          "hit": false
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 5,
+          "score": 0.7693825960159302,
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "q024",
+      "question": "What type of property does chain-of-thought reasoning represent in large language models with respect to model scale?",
+      "question_type": "factual",
+      "doc_id": "2201.11903",
+      "pages": [
+        9
+      ],
+      "first_hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "2201.11903",
+          "page": 9,
+          "score": 0.8141942024230957,
+          "hit": true
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 9,
+          "score": 0.8130027651786804,
+          "hit": true
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 1,
+          "score": 0.7809187173843384,
+          "hit": false
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 9,
+          "score": 0.7777646780014038,
+          "hit": true
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 3,
+          "score": 0.7716920375823975,
+          "hit": false
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 8,
+          "score": 0.7716154456138611,
+          "hit": false
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 4,
+          "score": 0.771331250667572,
+          "hit": false
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 3,
+          "score": 0.7694357633590698,
+          "hit": false
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 8,
+          "score": 0.7693840265274048,
+          "hit": false
+        },
+        {
+          "doc_id": "2201.11903",
+          "page": 8,
+          "score": 0.7609161734580994,
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "q025",
+      "question": "What are the three distinct categories of prompts that labelers were asked to create for bootstrapping the training of the initial InstructGPT models?",
+      "question_type": "factual",
+      "doc_id": "2203.02155",
+      "pages": [
+        7
+      ],
+      "first_hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "2203.02155",
+          "page": 7,
+          "score": 0.8164842128753662,
+          "hit": true
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 7,
+          "score": 0.7551871538162231,
+          "hit": true
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 7,
+          "score": 0.7385051250457764,
+          "hit": true
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 7,
+          "score": 0.735172688961029,
+          "hit": true
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 2,
+          "score": 0.7347406148910522,
+          "hit": false
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 12,
+          "score": 0.7271482944488525,
+          "hit": false
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 10,
+          "score": 0.7210839986801147,
+          "hit": false
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 1,
+          "score": 0.7118223905563354,
+          "hit": false
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 6,
+          "score": 0.7117153406143188,
+          "hit": false
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 2,
+          "score": 0.7103272080421448,
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "q026",
+      "question": "How do InstructGPT models perform according to held-out labelers who did not produce any training data?",
+      "question_type": "factual",
+      "doc_id": "2203.02155",
+      "pages": [
+        12
+      ],
+      "first_hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "2203.02155",
+          "page": 12,
+          "score": 0.8241195678710938,
+          "hit": true
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 4,
+          "score": 0.7654913067817688,
+          "hit": false
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 11,
+          "score": 0.7571262717247009,
+          "hit": false
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 3,
+          "score": 0.7567967772483826,
+          "hit": false
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 11,
+          "score": 0.7551191449165344,
+          "hit": false
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 19,
+          "score": 0.7543706297874451,
+          "hit": false
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 11,
+          "score": 0.754154622554779,
+          "hit": false
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 2,
+          "score": 0.753010630607605,
+          "hit": false
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 13,
+          "score": 0.7481564283370972,
+          "hit": false
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 18,
+          "score": 0.7459232211112976,
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "q027",
+      "question": "Which specific InstructGPT model variant performs slightly worse than a GPT-3 model of the same size in terms of truthfulness according to human evaluations on the TruthfulQA dataset?",
+      "question_type": "factual",
+      "doc_id": "2203.02155",
+      "pages": [
+        13
+      ],
+      "first_hit_rank": 2,
+      "reciprocal_rank": 0.5,
+      "hit_at": {
+        "1": false,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "2203.02155",
+          "page": 3,
+          "score": 0.7810656428337097,
+          "hit": false
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 13,
+          "score": 0.7646658420562744,
+          "hit": true
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 1,
+          "score": 0.7332034111022949,
+          "hit": false
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 3,
+          "score": 0.7234800457954407,
+          "hit": false
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 13,
+          "score": 0.7194394469261169,
+          "hit": true
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 13,
+          "score": 0.7186802625656128,
+          "hit": true
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 3,
+          "score": 0.7132382988929749,
+          "hit": false
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 12,
+          "score": 0.7070027589797974,
+          "hit": false
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 11,
+          "score": 0.7048687934875488,
+          "hit": false
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 2,
+          "score": 0.7034831047058105,
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "q028",
+      "question": "What is the broader research program purpose mentioned in the alignment research discussion of the paper on training language models to follow instructions with human feedback?",
+      "question_type": "factual",
+      "doc_id": "2203.02155",
+      "pages": [
+        17
+      ],
+      "first_hit_rank": 4,
+      "reciprocal_rank": 0.25,
+      "hit_at": {
+        "1": false,
+        "3": false,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "2203.02155",
+          "page": 4,
+          "score": 0.7448520064353943,
+          "hit": false
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 2,
+          "score": 0.7407856583595276,
+          "hit": false
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 20,
+          "score": 0.7407552599906921,
+          "hit": false
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 17,
+          "score": 0.7396327257156372,
+          "hit": true
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 17,
+          "score": 0.7387768030166626,
+          "hit": true
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 10,
+          "score": 0.7330631017684937,
+          "hit": false
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 17,
+          "score": 0.732998788356781,
+          "hit": true
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 19,
+          "score": 0.7294049263000488,
+          "hit": false
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 17,
+          "score": 0.7279250025749207,
+          "hit": true
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 5,
+          "score": 0.7260071635246277,
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "q029",
+      "question": "What are the two main capabilities that the ReAct framework synergizes in language models, and how do they interact",
+      "question_type": "factual",
+      "doc_id": "2210.03629",
+      "pages": [
+        1
+      ],
+      "first_hit_rank": 7,
+      "reciprocal_rank": 0.14285714285714285,
+      "hit_at": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "retrieved": [
+        {
+          "doc_id": "2210.03629",
+          "page": 3,
+          "score": 0.8000776767730713,
+          "hit": false
+        },
+        {
+          "doc_id": "2210.03629",
+          "page": 2,
+          "score": 0.7986463904380798,
+          "hit": false
+        },
+        {
+          "doc_id": "2210.03629",
+          "page": 3,
+          "score": 0.7944750785827637,
+          "hit": false
+        },
+        {
+          "doc_id": "2210.03629",
+          "page": 4,
+          "score": 0.7894791960716248,
+          "hit": false
+        },
+        {
+          "doc_id": "2210.03629",
+          "page": 9,
+          "score": 0.7866748571395874,
+          "hit": false
+        },
+        {
+          "doc_id": "2210.03629",
+          "page": 4,
+          "score": 0.7802860736846924,
+          "hit": false
+        },
+        {
+          "doc_id": "2210.03629",
+          "page": 1,
+          "score": 0.7740343809127808,
+          "hit": true
+        },
+        {
+          "doc_id": "2210.03629",
+          "page": 9,
+          "score": 0.7695692181587219,
+          "hit": false
+        },
+        {
+          "doc_id": "2210.03629",
+          "page": 3,
+          "score": 0.768269956111908,
+          "hit": false
+        },
+        {
+          "doc_id": "2210.03629",
+          "page": 9,
+          "score": 0.763398289680481,
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "q030",
+      "question": "What is the primary mechanism of the ReAct paradigm when prompting language models for decision-making tasks?",
+      "question_type": "factual",
+      "doc_id": "2210.03629",
+      "pages": [
+        2
+      ],
+      "first_hit_rank": 2,
+      "reciprocal_rank": 0.5,
+      "hit_at": {
+        "1": false,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "2210.03629",
+          "page": 4,
+          "score": 0.8120428919792175,
+          "hit": false
+        },
+        {
+          "doc_id": "2210.03629",
+          "page": 2,
+          "score": 0.8112863302230835,
+          "hit": true
+        },
+        {
+          "doc_id": "2210.03629",
+          "page": 9,
+          "score": 0.7927232384681702,
+          "hit": false
+        },
+        {
+          "doc_id": "2210.03629",
+          "page": 3,
+          "score": 0.7909374833106995,
+          "hit": false
+        },
+        {
+          "doc_id": "2210.03629",
+          "page": 9,
+          "score": 0.789732038974762,
+          "hit": false
+        },
+        {
+          "doc_id": "2210.03629",
+          "page": 3,
+          "score": 0.7863113284111023,
+          "hit": false
+        },
+        {
+          "doc_id": "2210.03629",
+          "page": 5,
+          "score": 0.7843036651611328,
+          "hit": false
+        },
+        {
+          "doc_id": "2210.03629",
+          "page": 1,
+          "score": 0.7832435369491577,
+          "hit": false
+        },
+        {
+          "doc_id": "2210.03629",
+          "page": 10,
+          "score": 0.7789056301116943,
+          "hit": false
+        },
+        {
+          "doc_id": "2210.03629",
+          "page": 9,
+          "score": 0.7766644358634949,
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "q031",
+      "question": "What are the three unique features of the ReAct framework that arise from integrating decision making and reasoning capabilities into a large language model?",
+      "question_type": "factual",
+      "doc_id": "2210.03629",
+      "pages": [
+        4
+      ],
+      "first_hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "2210.03629",
+          "page": 4,
+          "score": 0.8327473402023315,
+          "hit": true
+        },
+        {
+          "doc_id": "2210.03629",
+          "page": 4,
+          "score": 0.8071231842041016,
+          "hit": true
+        },
+        {
+          "doc_id": "2210.03629",
+          "page": 9,
+          "score": 0.7972897291183472,
+          "hit": false
+        },
+        {
+          "doc_id": "2210.03629",
+          "page": 1,
+          "score": 0.7886238694190979,
+          "hit": false
+        },
+        {
+          "doc_id": "2210.03629",
+          "page": 2,
+          "score": 0.7824894785881042,
+          "hit": false
+        },
+        {
+          "doc_id": "2210.03629",
+          "page": 3,
+          "score": 0.7772405743598938,
+          "hit": false
+        },
+        {
+          "doc_id": "2210.03629",
+          "page": 3,
+          "score": 0.7759109735488892,
+          "hit": false
+        },
+        {
+          "doc_id": "2210.03629",
+          "page": 9,
+          "score": 0.7730396389961243,
+          "hit": false
+        },
+        {
+          "doc_id": "2210.03629",
+          "page": 9,
+          "score": 0.7698215246200562,
+          "hit": false
+        },
+        {
+          "doc_id": "2210.03629",
+          "page": 3,
+          "score": 0.7696465253829956,
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "q033",
+      "question": "Which popular development frameworks are integrated with the Ragas framework for building retrieval augmented generation solutions?",
+      "question_type": "factual",
+      "doc_id": "2309.15217",
+      "pages": [
+        2
+      ],
+      "first_hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "2309.15217",
+          "page": 2,
+          "score": 0.7830966711044312,
+          "hit": true
+        },
+        {
+          "doc_id": "2309.15217",
+          "page": 1,
+          "score": 0.7380361557006836,
+          "hit": false
+        },
+        {
+          "doc_id": "2309.15217",
+          "page": 1,
+          "score": 0.7157960534095764,
+          "hit": false
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 15,
+          "score": 0.7152214050292969,
+          "hit": false
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 4,
+          "score": 0.7050485610961914,
+          "hit": false
+        },
+        {
+          "doc_id": "2309.15217",
+          "page": 1,
+          "score": 0.7033296227455139,
+          "hit": false
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 1,
+          "score": 0.7015624046325684,
+          "hit": false
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 16,
+          "score": 0.7012705206871033,
+          "hit": false
+        },
+        {
+          "doc_id": "2309.15217",
+          "page": 1,
+          "score": 0.6981142163276672,
+          "hit": false
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 4,
+          "score": 0.6934810280799866,
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "q034",
+      "question": "How does GPTScore evaluate generated text fragments?",
+      "question_type": "factual",
+      "doc_id": "2309.15217",
+      "pages": [
+        2
+      ],
+      "first_hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "2309.15217",
+          "page": 2,
+          "score": 0.7452319264411926,
+          "hit": true
+        },
+        {
+          "doc_id": "2309.15217",
+          "page": 3,
+          "score": 0.7132395505905151,
+          "hit": false
+        },
+        {
+          "doc_id": "2309.15217",
+          "page": 5,
+          "score": 0.7106843590736389,
+          "hit": false
+        },
+        {
+          "doc_id": "2309.15217",
+          "page": 2,
+          "score": 0.7098575830459595,
+          "hit": true
+        },
+        {
+          "doc_id": "2309.15217",
+          "page": 5,
+          "score": 0.7090957164764404,
+          "hit": false
+        },
+        {
+          "doc_id": "2309.15217",
+          "page": 3,
+          "score": 0.7045896053314209,
+          "hit": false
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 14,
+          "score": 0.6999699473381042,
+          "hit": false
+        },
+        {
+          "doc_id": "2309.15217",
+          "page": 5,
+          "score": 0.6993013620376587,
+          "hit": false
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 10,
+          "score": 0.6982145309448242,
+          "hit": false
+        },
+        {
+          "doc_id": "2309.15217",
+          "page": 2,
+          "score": 0.6981860399246216,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "id": "q035",
+      "question": "What metrics do BERTScore and MoverScore compute to compare generated answers with reference answers?",
+      "question_type": "factual",
+      "doc_id": "2309.15217",
+      "pages": [
+        2
+      ],
+      "first_hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "2309.15217",
+          "page": 2,
+          "score": 0.7305911779403687,
+          "hit": true
+        },
+        {
+          "doc_id": "2309.15217",
+          "page": 3,
+          "score": 0.6863881349563599,
+          "hit": false
+        },
+        {
+          "doc_id": "2309.15217",
+          "page": 3,
+          "score": 0.6844662427902222,
+          "hit": false
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 15,
+          "score": 0.6812485456466675,
+          "hit": false
+        },
+        {
+          "doc_id": "2309.15217",
+          "page": 3,
+          "score": 0.6791790723800659,
+          "hit": false
+        },
+        {
+          "doc_id": "2309.15217",
+          "page": 5,
+          "score": 0.675633430480957,
+          "hit": false
+        },
+        {
+          "doc_id": "2004.04906",
+          "page": 7,
+          "score": 0.6749505996704102,
+          "hit": false
+        },
+        {
+          "doc_id": "2309.15217",
+          "page": 5,
+          "score": 0.6715400218963623,
+          "hit": false
+        },
+        {
+          "doc_id": "2309.15217",
+          "page": 2,
+          "score": 0.6705665588378906,
+          "hit": true
+        },
+        {
+          "doc_id": "2309.15217",
+          "page": 1,
+          "score": 0.6687057018280029,
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "q036",
+      "question": "In the RAGAS framework for automated evaluation of retrieval-augmented generation, which specific LLM model is used for evaluating all prompts in the implementation and experiments?",
+      "question_type": "factual",
+      "doc_id": "2309.15217",
+      "pages": [
+        3
+      ],
+      "first_hit_rank": null,
+      "reciprocal_rank": 0.0,
+      "hit_at": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "retrieved": [
+        {
+          "doc_id": "2309.15217",
+          "page": 1,
+          "score": 0.7691085934638977,
+          "hit": false
+        },
+        {
+          "doc_id": "2309.15217",
+          "page": 1,
+          "score": 0.7664585113525391,
+          "hit": false
+        },
+        {
+          "doc_id": "2309.15217",
+          "page": 2,
+          "score": 0.751824140548706,
+          "hit": false
+        },
+        {
+          "doc_id": "2309.15217",
+          "page": 1,
+          "score": 0.740924596786499,
+          "hit": false
+        },
+        {
+          "doc_id": "2309.15217",
+          "page": 1,
+          "score": 0.7401942014694214,
+          "hit": false
+        },
+        {
+          "doc_id": "2309.15217",
+          "page": 1,
+          "score": 0.735539972782135,
+          "hit": false
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 1,
+          "score": 0.7142888307571411,
+          "hit": false
+        },
+        {
+          "doc_id": "2309.15217",
+          "page": 2,
+          "score": 0.7141842246055603,
+          "hit": false
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 14,
+          "score": 0.7114801406860352,
+          "hit": false
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 1,
+          "score": 0.7103650569915771,
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "q037",
+      "question": "In the indexing phase of Retrieval-Augmented Generation (RAG) systems as described in the survey, how are text chunks prepared for efficient similarity searches after being converted to a uniform plain text format?",
+      "question_type": "factual",
+      "doc_id": "2312.10997",
+      "pages": [
+        3
+      ],
+      "first_hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "2312.10997",
+          "page": 3,
+          "score": 0.8103089332580566,
+          "hit": true
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 3,
+          "score": 0.7820489406585693,
+          "hit": true
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 3,
+          "score": 0.7532882690429688,
+          "hit": true
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 8,
+          "score": 0.7525555491447449,
+          "hit": false
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 9,
+          "score": 0.7439333200454712,
+          "hit": false
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 8,
+          "score": 0.7399318814277649,
+          "hit": false
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 8,
+          "score": 0.7392586469650269,
+          "hit": false
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 8,
+          "score": 0.7384247183799744,
+          "hit": false
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 10,
+          "score": 0.7357428669929504,
+          "hit": false
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 1,
+          "score": 0.7348873019218445,
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "q038",
+      "question": "What issues can occur during the augmentation hurdles phase in Retrieval-Augmented Generation for Large Language Models?",
+      "question_type": "factual",
+      "doc_id": "2312.10997",
+      "pages": [
+        3
+      ],
+      "first_hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "2312.10997",
+          "page": 3,
+          "score": 0.7857438921928406,
+          "hit": true
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 1,
+          "score": 0.7678831815719604,
+          "hit": false
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 14,
+          "score": 0.7674423456192017,
+          "hit": false
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 8,
+          "score": 0.7642247676849365,
+          "hit": false
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 10,
+          "score": 0.7607126832008362,
+          "hit": false
+        },
+        {
+          "doc_id": "2309.15217",
+          "page": 1,
+          "score": 0.7600624561309814,
+          "hit": false
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 10,
+          "score": 0.7593863606452942,
+          "hit": false
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 5,
+          "score": 0.7538219690322876,
+          "hit": false
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 7,
+          "score": 0.7505706548690796,
+          "hit": false
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 10,
+          "score": 0.7503303289413452,
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "q039",
+      "question": "What is the primary advantage of utilizing a Knowledge Graph index in constructing the hierarchical structure of documents within a retrieval-augmented generation framework?",
+      "question_type": "factual",
+      "doc_id": "2312.10997",
+      "pages": [
+        8
+      ],
+      "first_hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "2312.10997",
+          "page": 8,
+          "score": 0.7887346744537354,
+          "hit": true
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 8,
+          "score": 0.7689529061317444,
+          "hit": true
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 8,
+          "score": 0.7514140605926514,
+          "hit": true
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 1,
+          "score": 0.7326755523681641,
+          "hit": false
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 8,
+          "score": 0.7311040759086609,
+          "hit": true
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 5,
+          "score": 0.71733558177948,
+          "hit": false
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 1,
+          "score": 0.7165975570678711,
+          "hit": false
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 1,
+          "score": 0.7165201902389526,
+          "hit": false
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 7,
+          "score": 0.716347873210907,
+          "hit": false
+        },
+        {
+          "doc_id": "2312.10997",
+          "page": 14,
+          "score": 0.7148494124412537,
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "q101",
+      "question": "Why does the Transformer use self-attention layers instead of recurrent or convolutional layers?",
+      "question_type": "explanatory",
+      "doc_id": "1706.03762",
+      "pages": [
+        6,
+        7
+      ],
+      "first_hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "1706.03762",
+          "page": 6,
+          "score": 0.7745074033737183,
+          "hit": true
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 6,
+          "score": 0.7620315551757812,
+          "hit": true
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 2,
+          "score": 0.7569177150726318,
+          "hit": false
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 7,
+          "score": 0.7536435723304749,
+          "hit": true
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 5,
+          "score": 0.7302836179733276,
+          "hit": false
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 10,
+          "score": 0.7270839214324951,
+          "hit": false
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 1,
+          "score": 0.7260308861732483,
+          "hit": false
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 2,
+          "score": 0.7249745726585388,
+          "hit": false
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 2,
+          "score": 0.72492516040802,
+          "hit": false
+        },
+        {
+          "doc_id": "1706.03762",
+          "page": 6,
+          "score": 0.7215150594711304,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "id": "q102",
+      "question": "How does BERT choose the replacement for each token selected for masked language modeling, and why are the selected tokens not always replaced with the [MASK] token?",
+      "question_type": "explanatory",
+      "doc_id": "1810.04805",
+      "pages": [
+        4
+      ],
+      "first_hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "1810.04805",
+          "page": 4,
+          "score": 0.7543129920959473,
+          "hit": true
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 4,
+          "score": 0.7495365142822266,
+          "hit": true
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 1,
+          "score": 0.7464331388473511,
+          "hit": false
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 2,
+          "score": 0.7259295582771301,
+          "hit": false
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 3,
+          "score": 0.7047260403633118,
+          "hit": false
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 4,
+          "score": 0.7045643329620361,
+          "hit": true
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 4,
+          "score": 0.70217365026474,
+          "hit": true
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 2,
+          "score": 0.7011454701423645,
+          "hit": false
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 4,
+          "score": 0.692955732345581,
+          "hit": true
+        },
+        {
+          "doc_id": "1810.04805",
+          "page": 5,
+          "score": 0.6859081983566284,
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "q103",
+      "question": "How does LoRA adapt a pre-trained model, and why does it add no inference latency compared with a fully fine-tuned model?",
+      "question_type": "explanatory",
+      "doc_id": "2106.09685",
+      "pages": [
+        2,
+        4
+      ],
+      "first_hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "2106.09685",
+          "page": 2,
+          "score": 0.815946102142334,
+          "hit": true
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 5,
+          "score": 0.8082205057144165,
+          "hit": false
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 2,
+          "score": 0.7950127124786377,
+          "hit": true
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 1,
+          "score": 0.7800734639167786,
+          "hit": false
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 2,
+          "score": 0.7792589664459229,
+          "hit": true
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 1,
+          "score": 0.7776868343353271,
+          "hit": false
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 4,
+          "score": 0.7740790843963623,
+          "hit": true
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 12,
+          "score": 0.7642694711685181,
+          "hit": false
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 5,
+          "score": 0.7637913227081299,
+          "hit": false
+        },
+        {
+          "doc_id": "2106.09685",
+          "page": 4,
+          "score": 0.7593329548835754,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "id": "q104",
+      "question": "What is the difference between RAG-Sequence and RAG-Token in how they use retrieved documents to generate an answer?",
+      "question_type": "explanatory",
+      "doc_id": "2005.11401",
+      "pages": [
+        3
+      ],
+      "first_hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "2005.11401",
+          "page": 3,
+          "score": 0.7840069532394409,
+          "hit": true
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 8,
+          "score": 0.7833225727081299,
+          "hit": false
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 2,
+          "score": 0.7773792743682861,
+          "hit": false
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 3,
+          "score": 0.7661622166633606,
+          "hit": true
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 3,
+          "score": 0.7654821872711182,
+          "hit": true
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 3,
+          "score": 0.7620254755020142,
+          "hit": true
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 6,
+          "score": 0.761286735534668,
+          "hit": false
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 7,
+          "score": 0.7572193741798401,
+          "hit": false
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 8,
+          "score": 0.7561490535736084,
+          "hit": false
+        },
+        {
+          "doc_id": "2005.11401",
+          "page": 4,
+          "score": 0.7551082372665405,
+          "hit": false
+        }
+      ]
+    },
+    {
+      "id": "q105",
+      "question": "What performance regression do the InstructGPT authors observe on public NLP datasets after reinforcement learning from human feedback, and how do they reduce it?",
+      "question_type": "explanatory",
+      "doc_id": "2203.02155",
+      "pages": [
+        3,
+        9
+      ],
+      "first_hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "retrieved": [
+        {
+          "doc_id": "2203.02155",
+          "page": 3,
+          "score": 0.7792284488677979,
+          "hit": true
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 4,
+          "score": 0.7716473937034607,
+          "hit": false
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 1,
+          "score": 0.7627435326576233,
+          "hit": false
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 14,
+          "score": 0.7595245242118835,
+          "hit": false
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 9,
+          "score": 0.7581342458724976,
+          "hit": true
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 4,
+          "score": 0.7437284588813782,
+          "hit": false
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 12,
+          "score": 0.7388894557952881,
+          "hit": false
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 13,
+          "score": 0.7325291037559509,
+          "hit": false
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 4,
+          "score": 0.7315579056739807,
+          "hit": false
+        },
+        {
+          "doc_id": "2203.02155",
+          "page": 13,
+          "score": 0.7302466034889221,
+          "hit": false
+        }
+      ]
+    }
+  ]
+}

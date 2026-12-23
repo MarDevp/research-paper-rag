@@ -22,8 +22,8 @@ class Settings(BaseSettings):
     embedding_dim: int = 768
 
     # Chunking and retrieval
-    chunk_size: int = 1000
-    chunk_overlap: int = 150
+    chunk_size: int = 800
+    chunk_overlap: int = 120
     top_k: int = 5
 
     # Storage
@@ -40,6 +40,11 @@ class Settings(BaseSettings):
                 "GEMINI_API_KEY is not set. Copy .env.example to .env and add your key."
             )
         return self.gemini_api_key
+
+
+def experiment_collection_name(chunk_size: int, chunk_overlap: int) -> str:
+    """Collection name for one chunking configuration (contract 3.6)."""
+    return f"papers_cs{chunk_size}_ov{chunk_overlap}"
 
 
 @lru_cache

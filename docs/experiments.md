@@ -65,3 +65,27 @@ Misses within the top 10 (3): q011 (DPR: number of negative passages sampled, p.
 Notes: q011 was checked by hand. The ground truth (p.7) is correct: the sentence about sampling one positive and m̃-1 negative passages is in the reader-training part of DPR, while the question says "training process of Dense Passage Retrieval", so the retriever returned chunks from the retriever-training pages (3 to 6) instead. A genuine retrieval miss caused by ambiguous wording shared by two parts of the paper. q021 and q036 not diagnosed yet.
 
 Caveat: questions generated from a chunk share vocabulary with it, so these numbers are probably optimistic.
+
+## Chunking experiments (Step 4.3)
+
+- Date: 2026-12-23
+- Dataset: `eval/dataset.jsonl`, 43 answerable questions; retrieval k=10; embeddings gemini-embedding-001 (768 dimensions)
+- Each configuration has its own collection (`papers_cs<size>_ov<overlap>`)
+
+| Config (size/overlap) | Chunks | Hit@1 | Hit@3 | Hit@5 | Hit@10 | MRR@10 |
+|---|---|---|---|---|---|---|
+| 500/75 | 1288 | 0.767 | 0.860 | 0.930 | 1.000 | 0.840 |
+| 800/120 | 809 | 0.791 | 0.884 | 0.930 | 0.977 | 0.856 |
+| 1000/150 | 634 | 0.698 | 0.860 | 0.930 | 0.930 | 0.786 |
+| 1500/200 | 429 | 0.651 | 0.884 | 0.884 | 0.953 | 0.761 |
+
+Interpretation:
+- 800/120 has the best MRR@10 (0.856 vs 0.786 for the 1000/150 baseline), mainly because it ranks a correct page first for 34 of 43 questions instead of 30. A likely reason is that smaller chunks mix fewer topics in one embedding.
+- Hit@5 is the same (0.930) for 500/75, 800/120 and 1000/150, so the gain is in ranking, not in how often a correct page reaches the top 5.
+- 800/120 and 500/75 are effectively tied (MRR difference 0.016). 800/120 needs far fewer chunks (809 vs 1288).
+- Trade-off: compared with the baseline, 800/120 needs about 28% more chunks to embed and store, and gives the LLM less context per chunk at k=5.
+- With 43 questions, one question is worth 0.023 in Hit@k, so the small differences in Hit@3 are not conclusive.
+
+Limitations: the questions were generated from 1000/150 chunks, which favors that configuration; ground truth is page-level, which favors large chunks; the dataset is small.
+
+Decision: default chunk size 800, overlap 120 (best ranking, at a moderate increase in chunk count).

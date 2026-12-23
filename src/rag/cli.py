@@ -11,7 +11,7 @@ from rich.console import Console
 from rich.markup import escape
 from rich.table import Table
 
-from rag.config import Settings, get_settings
+from rag.config import Settings, experiment_collection_name, get_settings
 from rag.embeddings import GeminiEmbedder, make_client
 from rag.evaluation.dataset import load_dataset
 from rag.evaluation.retrieval_metrics import aggregate, evaluate_retrieval, save_report
@@ -91,13 +91,45 @@ def ingest_command(
         bool,
         typer.Option("--reset", help="Drop the collection before ingesting."),
     ] = False,
+    chunk_size: Annotated[
+        int | None,
+        typer.Option("--chunk-size", min=100, help="Characters per chunk (default: CHUNK_SIZE)."),
+    ] = None,
+    chunk_overlap: Annotated[
+        int | None,
+        typer.Option(
+            "--chunk-overlap", min=0, help="Overlap in characters (default: CHUNK_OVERLAP)."
+        ),
+    ] = None,
+    collection: Annotated[
+        str | None,
+        typer.Option(
+            "--collection",
+            help="Collection name. Default: COLLECTION_NAME, or papers_cs<size>_ov<overlap> "
+            "when a chunking option is given.",
+        ),
+    ] = None,
 ) -> None:
     """Load the PDFs, chunk them, embed them and store them in ChromaDB."""
     settings = get_settings()
     api_key = _require_api_key(settings)
 
+    size = chunk_size if chunk_size is not None else settings.chunk_size
+    overlap = chunk_overlap if chunk_overlap is not None else settings.chunk_overlap
+    if overlap >= size:
+        console.print(
+            f"[red]Chunk overlap ({overlap}) must be smaller than chunk size ({size}).[/red]"
+        )
+        raise typer.Exit(code=1)
+    if collection is not None:
+        name = collection
+    elif chunk_size is None and chunk_overlap is None:
+        name = settings.collection_name
+    else:
+        name = experiment_collection_name(size, overlap)
+
     embedder = _make_embedder(settings, make_client(api_key))
-    store = VectorStore(settings.chroma_dir, settings.collection_name)
+    store = VectorStore(settings.chroma_dir, name)
 
     try:
         summary = ingest(
@@ -105,8 +137,8 @@ def ingest_command(
             papers_csv=PAPERS_CSV,
             store=store,
             embedder=embedder,
-            chunk_size=settings.chunk_size,
-            chunk_overlap=settings.chunk_overlap,
+            chunk_size=size,
+            chunk_overlap=overlap,
             strip_references=settings.strip_references,
             reset=reset,
         )
@@ -116,15 +148,16 @@ def ingest_command(
     except genai_errors.APIError as exc:
         console.print(
             f"[red]The Gemini API returned an error (code {exc.code}).[/red]\n"
-            "Progress is saved in the cache: wait a minute, then run "
-            "[bold]rag ingest[/bold] again to continue where it stopped."
+            "Progress is saved in the cache: wait a minute, then run the same "
+            "[bold]rag ingest[/bold] command again to continue where it stopped."
         )
         raise typer.Exit(code=1) from exc
 
     table = Table(title="Ingestion summary")
     table.add_column("Metric")
     table.add_column("Value", justify="right")
-    table.add_row("Collection", settings.collection_name)
+    table.add_row("Collection", name)
+    table.add_row("Chunk size / overlap", f"{size} / {overlap}")
     table.add_row("Documents", str(summary.docs))
     table.add_row("Pages", str(summary.pages))
     table.add_row("Chunks", str(summary.chunks))
