@@ -78,6 +78,17 @@ class VectorStore:
         """Number of chunks stored in the collection."""
         return self._collection.count()
 
+    def list_documents(self) -> list[dict[str, str | int]]:
+        """One entry per indexed paper (doc_id, title, chunks), sorted by doc_id."""
+        documents: dict[str, dict[str, str | int]] = {}
+        for meta in self._collection.get(include=["metadatas"])["metadatas"]:
+            doc_id = str(meta["doc_id"])
+            entry = documents.setdefault(
+                doc_id, {"doc_id": doc_id, "title": str(meta["title"]), "chunks": 0}
+            )
+            entry["chunks"] += 1
+        return [documents[doc_id] for doc_id in sorted(documents)]
+
     def reset(self) -> None:
         """Drop the collection and recreate it empty."""
         try:
