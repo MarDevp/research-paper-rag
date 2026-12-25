@@ -1,8 +1,10 @@
 """Generator tests: fake Gemini client, no network."""
 
+from types import SimpleNamespace
+
 import pytest
 
-from rag.generator import Generator, is_refusal, parse_citations
+from rag.generator import Generator, _empty_reason, is_refusal, parse_citations
 from rag.prompts import PROMPT_VERSION, REFUSAL_PHRASE, SYSTEM_PROMPT, format_context
 from rag.schemas import Chunk, RetrievedChunk
 
@@ -167,3 +169,11 @@ def test_generate_raises_on_empty_response() -> None:
     generator, _ = _generator(None)
     with pytest.raises(RuntimeError):
         generator.generate("q", [_hit(0)])
+
+
+def test_empty_reason_reports_finish_and_block_reasons() -> None:
+    response = SimpleNamespace(
+        candidates=[SimpleNamespace(finish_reason=SimpleNamespace(name="RECITATION"))],
+        prompt_feedback=None,
+    )
+    assert _empty_reason(response) == "finish_reason=RECITATION, block_reason=None"

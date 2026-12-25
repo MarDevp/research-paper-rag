@@ -46,6 +46,17 @@ def parse_citations(text: str, n_sources: int) -> list[int]:
     return cited
 
 
+def _empty_reason(response: Any) -> str:
+    """Why a response has no text: the finish and block reasons reported by the API."""
+    candidates = getattr(response, "candidates", None) or []
+    finish = getattr(candidates[0], "finish_reason", None) if candidates else None
+    block = getattr(getattr(response, "prompt_feedback", None), "block_reason", None)
+    return (
+        f"finish_reason={getattr(finish, 'name', finish)}, "
+        f"block_reason={getattr(block, 'name', block)}"
+    )
+
+
 class Generator:
     """Answer a question from retrieved chunks, with citations and an explicit refusal."""
 
@@ -104,5 +115,5 @@ class Generator:
                 )
         text = (response.text or "").strip()
         if not text:
-            raise RuntimeError("Gemini returned an empty response (it may have been blocked).")
+            raise RuntimeError(f"Gemini returned an empty response ({_empty_reason(response)}).")
         return text
