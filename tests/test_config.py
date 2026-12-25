@@ -35,7 +35,7 @@ def test_defaults_when_only_api_key_is_set(monkeypatch):
     assert settings.embedding_dim == 768
     assert settings.chunk_size == 800
     assert settings.chunk_overlap == 120
-    assert settings.top_k == 5
+    assert settings.top_k == 8
     assert settings.collection_name == "papers"
     assert settings.strip_references is True
 

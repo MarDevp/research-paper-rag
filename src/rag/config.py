@@ -24,7 +24,7 @@ class Settings(BaseSettings):
     # Chunking and retrieval
     chunk_size: int = 800
     chunk_overlap: int = 120
-    top_k: int = 5
+    top_k: int = 8
 
     # Storage
     chroma_dir: str = "data/chroma"
