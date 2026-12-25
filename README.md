@@ -1,4 +1,5 @@
 # Research Paper RAG Assistant
+[![CI](https://github.com/MarDevp/research-paper-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/MarDevp/research-paper-rag/actions/workflows/ci.yml)
 
 A chatbot that answers questions over a collection of research papers (arXiv PDFs), with **cited sources**
 (paper title and page). It uses the Gemini API, ChromaDB and a deliberately small amount of framework code,

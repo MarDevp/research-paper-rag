@@ -57,3 +57,10 @@ addopts = "-ra"
 markers = [
     "integration: tests that call external APIs (excluded in CI)",
 ]
+
+[tool.coverage.run]
+omit = ["*/rag/cli.py"]
+
+[tool.coverage.report]
+fail_under = 70
+show_missing = true
