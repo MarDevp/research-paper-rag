@@ -1,5 +1,23 @@
 # Evaluation
 
+## Final results
+
+Run `eval_20261223_172139` ([full report](../eval/results/eval_20261223_172139.md)): collection
+`papers` (809 chunks), 800/120, `TOP_K=8`, prompt `v1`, judge prompt `j1`, model
+`gemini-3.5-flash-lite`. 51 questions: 43 answerable, 8 unanswerable.
+
+| Metric | Value | Meaning |
+|---|---|---|
+| Hit@1 / Hit@3 / Hit@5 | 0.791 / 0.884 / 0.930 | A reference page is in the top k |
+| MRR@10 | 0.856 | Mean of 1 / rank of the first hit |
+| Faithfulness | 4.975 | Judge: is the answer supported by the context (1-5) |
+| Correctness | 4.950 | Judge: does it match the reference answer (1-5) |
+| Citation validity | 1.000 | Non-refusals that cite, using only existing source numbers |
+| Abstention accuracy | 1.000 | Unanswerable questions refused |
+| Over-refusal rate | 0.048 | Answerable questions wrongly refused |
+
+One question (q027) returned an error and is excluded from the answer metrics.
+
 <!-- judge-sanity:start -->
 ## Judge sanity check
 

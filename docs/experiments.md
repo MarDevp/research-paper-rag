@@ -29,11 +29,11 @@ Results were sorted by descending score and the number of rows always matched `-
   and the off-topic Q4 rank 1 (0.748) scored higher than the correct top chunk of Q5 (0.729). Keep this in
   mind for abstention in Step 3.2: refusing questions based on a score threshold would be fragile, so the
   prompt-based refusal (`REFUSAL_PHRASE`) is the main mechanism.
-- **Chunks at the top of a page can start mid-sentence** - **Chunks at the top of a page can start mid-sentence** (for example "output values. These are
+- **Chunks at the top of a page can start mid-sentence** (for example "output values. These are
   concatenated..." in Q1, "guarantees that we do not introduce..." in Q3, "word based only on its
   context..." in Q2). The 150-character overlap works between chunks of the same page, but the chunker
   never carries text from the end of one page into the start of the next (Decisions log, step 2.1). A sentence that is split by a page break therefore starts the next page's first chunk without its
-  beginning. Possible fix later: cross-page chunking (already in the README's future work).
+  beginning. Possible fix later: cross-page chunking (listed in the README's future work).
 - **Page-number footers stay in the text** (Q3 rank 1 ends with a lone "6"), as recorded in the
   Decisions log for step 2.1. Harmless so far.
 - **Formula chunks are noisy** (Q4 rank 2 starts with the raw `pRAG-Sequence(y|x) ≈ ...` extraction).

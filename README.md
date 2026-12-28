@@ -1,20 +1,25 @@
 # Research Paper RAG Assistant
+
 [![CI](https://github.com/MarDevp/research-paper-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/MarDevp/research-paper-rag/actions/workflows/ci.yml)
+![Python 3.11](https://img.shields.io/badge/python-3.11-blue)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-A chatbot that answers questions over a collection of research papers (arXiv PDFs), with **cited sources**
-(paper title and page). It uses the Gemini API, ChromaDB and a deliberately small amount of framework code,
-so every step of Retrieval-Augmented Generation (RAG) is visible and testable.
+Ask questions about a collection of research papers and get answers that cite the paper and page.
+The assistant says "I don't know" when the papers do not cover a question, and its quality is
+measured: on 51 hand-reviewed questions it reaches Hit@5 0.930, faithfulness 4.975/5 and
+abstention accuracy 1.000.
 
-> Status: working end-to-end pipeline (`v0.1.0`). Evaluation, API, UI and Docker come next.
+![Demo: asking a question and opening the cited sources](docs/img/demo.gif)
 
 ## Features
 
-- PDF loading with PyMuPDF (text cleaning, hyphen re-joining, references stripped)
-- Page-level chunking with exact page numbers for citations
-- Gemini embeddings with batching, retries, client-side throttling and a SQLite disk cache
-- Persistent ChromaDB vector store (cosine similarity), idempotent ingestion
-- Grounded answers with `[n]` citations and an exact refusal phrase when the papers do not cover the question
-- Debug command to inspect retrieval without calling the LLM
+- Answers with `[n]` citations that point to a paper title and page
+- An exact refusal phrase when the context is insufficient
+- Measured retrieval and answer quality (Hit@k, MRR, LLM-as-judge, abstention)
+- FastAPI backend and Streamlit chat UI, packaged with Docker Compose
+- Gemini calls with batching, retries, throttling and SQLite caches
+- Idempotent ingestion into a persistent ChromaDB store
+- Tests that need no API key or network, run in GitHub Actions
 
 ## Architecture
 
@@ -30,53 +35,113 @@ flowchart LR
     G --> H[Prompt builder<br/>numbered context]
     H --> I[Gemini generation]
     I --> J[Answer + citations]
+    J --> K[FastAPI]
+    K --> L[Streamlit UI]
+    M[Eval dataset] --> N[Eval runner<br/>retrieval metrics + LLM judge]
+    G --> N
+    I --> N
 ```
 
-## Quickstart (Windows, PowerShell)
+More detail: [docs/architecture.md](docs/architecture.md).
 
-Requirements: Python 3.11, Git, and a free Gemini API key from
-[Google AI Studio](https://aistudio.google.com).
+## Quickstart
+
+You need Git and a free Gemini API key from [Google AI Studio](https://aistudio.google.com).
+Commands are for Windows PowerShell. Never commit `.env`.
 
 ```powershell
 git clone https://github.com/MarDevp/research-paper-rag.git
 cd research-paper-rag
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
-```
-
-If PowerShell refuses to run `Activate.ps1`, run
-`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once and try again.
-
-Create your `.env` from the template and paste your key into it (never commit this file):
-
-```powershell
 Copy-Item .env.example .env
-notepad .env
+notepad .env   # paste your key, save and close
 ```
 
-Download the papers listed in `data/papers.csv`, then ingest them. The first ingestion takes several
-minutes because of the free-tier rate limit (embeddings are cached, so later runs are instant):
+### With Docker
+
+Requires Docker Desktop. The three commands build the image, fetch and index the papers, and start
+the app. The first ingestion takes several minutes because of free-tier rate limits.
 
 ```powershell
-python scripts/download_papers.py
-rag ingest
+docker compose build
+docker compose run --rm api sh -c "python scripts/download_papers.py && rag ingest"
+docker compose up -d
 ```
 
-Ask a question:
+Open the UI at http://localhost:8501. The API docs are at http://localhost:8000/docs.
+Stop with `docker compose down`; the index stays in `./data`.
+
+### Without Docker
+
+Requires Python 3.11.
+
+```powershell
+py -3.11 -m venv .venv; .\.venv\Scripts\Activate.ps1; pip install -c constraints.txt -e ".[dev]"
+python scripts/download_papers.py; rag ingest
+uvicorn rag.api.main:app
+```
+
+Then, in a second terminal in the project folder:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+streamlit run app/streamlit_app.py
+```
+
+If `Activate.ps1` is blocked, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once.
+
+## Usage
 
 ```powershell
 rag ask "How does LoRA reduce the number of trainable parameters?"
+rag retrieve "What is masked language modeling in BERT?" --k 5   # retrieval only
+rag eval-retrieval                                               # Hit@k and MRR
+rag eval                                                         # full evaluation
 ```
 
-The output has the answer with `[n]` citations and a table of the retrieved sources (title, page, score,
-and which ones were cited). If the papers do not contain the answer, the assistant replies with
-`I don't know based on the provided papers.`
+| Endpoint | Purpose |
+|---|---|
+| `GET /health` | Status (`ok`, `empty_index`, `missing_api_key`) and chunk count |
+| `GET /documents` | Indexed papers |
+| `POST /ask` | `{"question": "...", "top_k": 8}` returns the answer and sources |
 
-Inspect retrieval only (no LLM):
+## Evaluation results
 
-```powershell
-rag retrieve "What is masked language modeling in BERT?" --k 5
+Run `eval_20261223_172139`: 51 questions (43 answerable, 8 unanswerable), chunk size 800,
+overlap 120, `TOP_K=8`, `gemini-3.5-flash-lite` for generation and judging.
+
+| Metric | Value |
+|---|---|
+| Hit@1 / Hit@5 | 0.791 / 0.930 |
+| MRR@10 | 0.856 |
+| Faithfulness (1-5, 40 answers) | 4.975 |
+| Correctness (1-5, 40 answers) | 4.950 |
+| Citation validity | 1.000 |
+| Abstention accuracy | 1.000 |
+| Over-refusal rate | 0.048 |
+
+Two changes were measured before being adopted:
+
+| Change | Metric | Before | After |
+|---|---|---|---|
+| Chunking 1000/150 to 800/120 | MRR@10 | 0.786 | 0.856 |
+| Chunking 1000/150 to 800/120 | Hit@1 | 0.698 | 0.791 |
+| `TOP_K` 5 to 8 | Over-refusal rate | 0.071 | 0.048 |
+
+The `TOP_K` gain is a single question in a single run, so treat it as weak evidence.
+Details: [experiments](docs/experiments.md) and [evaluation](docs/evaluation.md).
+
+## Project structure
+
+```text
+src/rag/            loading, chunking, embeddings, retrieval, generation, CLI
+src/rag/api/        FastAPI service
+src/rag/evaluation/ dataset, metrics, judge, evaluation runner
+app/                Streamlit UI
+scripts/            paper download and manual checks
+tests/              pytest suite
+eval/               dataset and run reports
+docs/               architecture, decisions, experiments, evaluation
+data/papers.csv     paper list (PDFs, caches and database are not committed)
 ```
 
 ## Development
@@ -87,37 +152,29 @@ ruff format --check .
 pytest
 ```
 
-Tests run without a Gemini key or network access (fake clients).
+## Design decisions
 
-## Project structure
+Each choice and the alternative considered are in [docs/decisions.md](docs/decisions.md).
 
-```text
-src/rag/
-  config.py        settings from environment variables
-  schemas.py       Pydantic models (Page, Chunk, RetrievedChunk, Answer)
-  loader.py        PDF -> cleaned pages
-  chunking.py      pages -> overlapping chunks
-  embeddings.py    Gemini embedder (batching, retries, throttle, SQLite cache)
-  vectorstore.py   ChromaDB wrapper
-  ingest.py        load -> chunk -> embed -> store
-  retriever.py     question -> top-k chunks
-  prompts.py       prompt text and context formatting
-  generator.py     Gemini call, citation parsing, refusal detection
-  pipeline.py      retriever + generator
-  cli.py           rag ingest | retrieve | ask
-scripts/           download, stats and manual check scripts
-tests/             pytest suite
-docs/              experiments and notes
-data/papers.csv    list of papers (PDFs and databases are not committed)
-```
+## Limitations
 
-## Known limitations (so far)
+- **Synthetic dataset bias:** most questions were drafted by an LLM from the chunks, then reviewed,
+  so retrieval scores are probably optimistic.
+- **Judge bias:** the judge is the same model as the generator.
+- **Small sample:** one question is worth about 0.023 in Hit@k.
+- **Page-level chunking:** text never carries across a page break; tables and formulas are noisy.
+- **Prompt injection:** document text enters the prompt. The prompt treats it as data, which reduces
+  but does not remove the risk.
+- **Free tier:** rate limits slow ingestion and evaluation.
+- **Known failures:** one question is blocked by Gemini (`PROHIBITED_CONTENT`) and two are wrongly
+  refused.
+- **No conversation memory:** chat history is display only.
+- **No authentication:** run it locally; do not expose the API publicly.
 
-- Chunking is per page: a sentence split by a page break starts the next page's first chunk without its beginning.
-- Formulas and tables are extracted as plain text and can be noisy.
-- Document text is inserted into the prompt, so prompt injection through documents is possible; the prompt tells the model to treat context as data, which reduces but does not remove the risk.
-- Free-tier rate limits slow down the first ingestion.
+## Future work
+
+Hybrid BM25 and dense search, re-ranking, table and figure support, cross-page chunking.
 
 ## License
 
-MIT
+[MIT](LICENSE)
