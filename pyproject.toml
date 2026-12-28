@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "research-paper-rag"
-version = "0.1.0"
+version = "1.0.0"
 description = "RAG assistant over research papers with cited answers and a measured evaluation."
 readme = "README.md"
 requires-python = ">=3.11"
